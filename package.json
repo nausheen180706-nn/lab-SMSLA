@@ -1,0 +1,9 @@
+{
+  "name": "lab-smsla-workspace",
+  "private": true,
+  "overrides": {
+    "vite": {
+      "rollup": "npm:@rollup/wasm-node@4.71.1"
+    }
+  }
+}

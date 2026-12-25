@@ -1,0 +1,8 @@
+AERMET Execution Log: SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2_20261222T045942Z_03fd44
+Executable : C:\Users\DINESH\Desktop\lab SMSLA\AERMET\executable\aermet.exe
+Version    : 26135
+Status     : BLOCKED
+Command    : ['C:\\Users\\DINESH\\Desktop\\lab SMSLA\\AERMET\\executable\\aermet.exe', 'aermet.inp']
+Started    : 2026-12-22T04:59:43.020614+00:00
+Ended      : 2026-12-22T04:59:43.264265+00:00
+Error      : OS blocked or failed to launch aermet.exe: [WinError 4551] An Application Control policy has blocked this file

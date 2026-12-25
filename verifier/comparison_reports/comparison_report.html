@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AERMOD Output Verification Report</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin: 2rem; color: #1f2937; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.6rem 0.8rem; text-align: left; }
+    th { background: #1f4e78; color: #ffffff; }
+  </style>
+</head>
+<body>
+  <h1>AERMOD Output Verification Report</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Expected File</th>
+        <th>Actual File</th>
+        <th>Expected Rows</th>
+        <th>Actual Rows</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>SFC</td><td>SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2_20261225T162917Z_438159_reference.sfc</td><td>generated.sfc</td><td>24</td><td>120</td><td style='color:#b42318;font-weight:bold'>FAIL</td></tr><tr><td>PFL</td><td>SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2_20261225T162917Z_438159_reference.pfl</td><td>generated.pfl</td><td>24</td><td>120</td><td style='color:#b42318;font-weight:bold'>FAIL</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,13 @@
+=============================================================
+AERMET OUTPUT ANALYSIS REPORT: single_mode
+=============================================================
+AERMET Directory      : C:\Users\DINESH\Desktop\lab SMSLA\AERMET
+AERMET Executable     : C:\Users\DINESH\Desktop\lab SMSLA\AERMET\executable\aermet.exe (staged at C:\Users\DINESH\Desktop\lab SMSLA\AERMET\working\single_mode (exe available=True))
+Input Rows            : 2
+SFC Records           : 0 (valid=True)
+PLC Records           : 2 (valid=True)
+Max Temp Diff (K)     : 0.0000
+Max Wind Spd Diff(m/s): 0.0000
+Max Press Diff (mb)   : 0.0000
+Missing Codes Summary : {}
+Issues                : None

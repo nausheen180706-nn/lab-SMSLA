@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.venv/
+**/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+*.crdownload
+AERMAP/terrain_data/**/*.tif
+lab_excel_converter/models/**/model.safetensors
+AERMET/working/
+AERMAP/working/
+AERMOD/working/
+logs/*.log
+.DS_Store
+Thumbs.db

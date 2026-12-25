@@ -1,0 +1,76 @@
+{
+  "aermet": {
+    "executable_rel": "AERMET/executable/aermet.exe",
+    "working_dir_rel": "AERMET/working",
+    "test_cases_dir_rel": "AERMET/test_cases",
+    "user_guide_dir_rel": "AERMET/user_guide",
+    "logs_dir_rel": "logs/aermet",
+    "timeout_seconds": 120,
+    "default_station": {
+      "site_id": "99999",
+      "latitude": "00.00N",
+      "longitude": "000.00E",
+      "time_adjust": 0,
+      "anemometer_height_m": 10.0,
+      "threshold_ws_mps": 0.5,
+      "albedo": 0.15,
+      "bowen_ratio": 1.0,
+      "surface_roughness_m": 0.10
+    }
+  },
+  "aermap": {
+    "executable_rel": "AERMAP/executable/aermap.exe",
+    "working_dir_rel": "AERMAP/working",
+    "terrain_data_dir_rel": "AERMAP/terrain_data",
+    "default_dem_rel": "AERMAP/terrain_data/rasters_COP30/output_hh.tif",
+    "datatype": "NED",
+    "test_cases_dir_rel": "AERMAP/test_cases",
+    "user_guide_dir_rel": "AERMAP/user_guide",
+    "logs_dir_rel": "logs/aermap",
+    "timeout_seconds": 180,
+    "default_anchor": {
+      "x_user": 413268.0,
+      "y_user": 1448395.0,
+      "x_utm": 413268.0,
+      "y_utm": 1448395.0,
+      "zone": 44,
+      "nada": 0
+    }
+  },
+  "aermod": {
+    "executable_rel": "AERMOD/executable/aermod.exe",
+    "working_dir_rel": "AERMOD/working",
+    "test_cases_dir_rel": "AERMOD/test_cases",
+    "user_guide_dir_rel": "AERMOD/user_guide",
+    "sample_run_instructions_dir_rel": "AERMOD/sample_run_instructions",
+    "logs_dir_rel": "logs/aermod",
+    "timeout_seconds": 180
+  },
+  "converter": {
+    "aliases_rel": "lab_excel_converter/aliases.json",
+    "templates_rel": "lab_excel_converter/templates.json",
+    "semantic_model_dir_rel": "lab_excel_converter/models/semantic_model",
+    "isolation_forest_model_rel": "lab_excel_converter/models/semantic_model/isolation_forest.joblib",
+    "isolation_forest_features_rel": "lab_excel_converter/models/semantic_model/isolation_forest_features.json",
+    "output_sfc_rel": "lab_excel_converter/output/generated_sfc",
+    "output_plc_rel": "lab_excel_converter/output/generated_plc",
+    "output_aermap_rel": "lab_excel_converter/output/generated_aermap",
+    "output_aermod_rel": "lab_excel_converter/output/generated_aermod",
+    "logs_dir_rel": "logs"
+  },
+  "verifier": {
+    "root_rel": "verifier",
+    "expected_sfc_rel": "verifier/expected_output/sfc",
+    "expected_pfl_rel": "verifier/expected_output/pfl",
+    "expected_plc_rel": "verifier/expected_output/plc",
+    "expected_aermap_rel": "verifier/expected_output/aermap",
+    "expected_aermod_rel": "verifier/expected_output/aermod",
+    "actual_sfc_rel": "verifier/actual_output/sfc",
+    "actual_pfl_rel": "verifier/actual_output/pfl",
+    "actual_plc_rel": "verifier/actual_output/plc",
+    "actual_aermap_rel": "verifier/actual_output/aermap",
+    "actual_aermod_rel": "verifier/actual_output/aermod",
+    "reports_dir_rel": "verifier/comparison_reports",
+    "schemas_dir_rel": "verifier/schemas"
+  }
+}

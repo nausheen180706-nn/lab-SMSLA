@@ -1,0 +1,62 @@
+{
+  "default_template": "weather_station",
+  "templates": {
+    "weather_station": {
+      "sheet_name": "Weather_Data",
+      "columns": [
+        "timestamp",
+        "temperature",
+        "humidity",
+        "pressure",
+        "wind_speed",
+        "wind_direction",
+        "rainfall",
+        "solar_radiation",
+        "remarks"
+      ],
+      "required_columns": [
+        "timestamp"
+      ],
+      "date_columns": [
+        "timestamp"
+      ],
+      "numeric_columns": [
+        "temperature",
+        "humidity",
+        "pressure",
+        "wind_speed",
+        "wind_direction",
+        "rainfall",
+        "solar_radiation"
+      ]
+    },
+    "lab_water_quality": {
+      "sheet_name": "Lab_Results",
+      "columns": [
+        "sample_id",
+        "timestamp",
+        "temperature",
+        "ph",
+        "conductivity",
+        "turbidity",
+        "dissolved_oxygen",
+        "tds",
+        "remarks"
+      ],
+      "required_columns": [
+        "sample_id"
+      ],
+      "date_columns": [
+        "timestamp"
+      ],
+      "numeric_columns": [
+        "temperature",
+        "ph",
+        "conductivity",
+        "turbidity",
+        "dissolved_oxygen",
+        "tds"
+      ]
+    }
+  }
+}

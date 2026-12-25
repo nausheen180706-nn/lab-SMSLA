@@ -1,0 +1,32 @@
+{
+  "format": "AERMET_OUTPUT_SFC",
+  "header_lines": 1,
+  "min_columns": 25,
+  "columns": [
+    {"index": 0, "name": "year", "type": "int", "min": 0, "max": 9999},
+    {"index": 1, "name": "month", "type": "int", "min": 1, "max": 12},
+    {"index": 2, "name": "day", "type": "int", "min": 1, "max": 31},
+    {"index": 3, "name": "jday", "type": "int", "min": 1, "max": 366},
+    {"index": 4, "name": "hour", "type": "int", "min": 1, "max": 24},
+    {"index": 5, "name": "H", "type": "float", "missing": -999.0},
+    {"index": 6, "name": "ustar", "type": "float", "missing": -9.0},
+    {"index": 7, "name": "wstar", "type": "float", "missing": -9.0},
+    {"index": 8, "name": "VPTG", "type": "float", "missing": -9.0},
+    {"index": 9, "name": "Zic", "type": "float", "missing": -999.0},
+    {"index": 10, "name": "Zim", "type": "float", "missing": -999.0},
+    {"index": 11, "name": "L", "type": "float", "missing": -99999.0},
+    {"index": 12, "name": "z0", "type": "float", "missing": -9.0},
+    {"index": 13, "name": "B0", "type": "float", "missing": -9.0},
+    {"index": 14, "name": "R", "type": "float", "missing": -9.0},
+    {"index": 15, "name": "WS", "type": "float", "min": 0.0, "max": 120.0, "missing": 999.0},
+    {"index": 16, "name": "WD", "type": "float", "min": 0.0, "max": 360.0, "missing": 999.0},
+    {"index": 17, "name": "Zref", "type": "float", "min": 0.0, "max": 4000.0, "missing": 999.0, "missing_values": [999.0, -9.0]},
+    {"index": 18, "name": "Temp", "type": "float", "min": 180.0, "max": 340.0, "missing": 999.0},
+    {"index": 19, "name": "Ztemp", "type": "float", "min": 0.0, "max": 4000.0, "missing": 999.0, "missing_values": [999.0, -9.0]},
+    {"index": 20, "name": "ipcode", "type": "int", "allowed": [0, 11, 22, 99, 9999]},
+    {"index": 21, "name": "pamt", "type": "float", "min": 0.0, "max": 1000.0, "missing": 999.0, "missing_values": [999.0, -9.0]},
+    {"index": 22, "name": "rh", "type": "float", "min": 0.0, "max": 100.0, "missing": 999.0},
+    {"index": 23, "name": "pres", "type": "float", "min": 500.0, "max": 1100.0, "missing": 9999.0, "missing_values": [9999.0, 99999.0]},
+    {"index": 24, "name": "ccvr", "type": "int", "min": 0, "max": 10, "missing": 99}
+  ]
+}

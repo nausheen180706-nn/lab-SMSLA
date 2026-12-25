@@ -1,0 +1,2028 @@
+{
+  "status": "FAIL",
+  "overall_passed": false,
+  "comparisons": [
+    {
+      "file_type": "SFC",
+      "expected_file": "C:\\Users\\DINESH\\Desktop\\lab SMSLA\\verifier\\expected_output\\sfc\\SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2_20261225T162917Z_438159_reference.sfc",
+      "actual_file": "C:\\Users\\DINESH\\Desktop\\lab SMSLA\\verifier\\actual_output\\sfc\\generated.sfc",
+      "passed": false,
+      "expected_validation": {
+        "file": "C:\\Users\\DINESH\\Desktop\\lab SMSLA\\verifier\\expected_output\\sfc\\SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2_20261225T162917Z_438159_reference.sfc",
+        "record_count": 24,
+        "is_valid": true,
+        "errors": []
+      },
+      "actual_validation": {
+        "file": "C:\\Users\\DINESH\\Desktop\\lab SMSLA\\verifier\\actual_output\\sfc\\generated.sfc",
+        "record_count": 120,
+        "is_valid": true,
+        "errors": []
+      },
+      "structural": {
+        "passed": false,
+        "expected_rows": 24,
+        "actual_rows": 120,
+        "row_count_match": false,
+        "column_count_mismatches": []
+      },
+      "numeric": {
+        "passed": false,
+        "rows_compared": 24,
+        "fields": {
+          "year": {
+            "tolerance": 0.01,
+            "passed": false,
+            "mismatch_count": 24,
+            "accuracy_pct": 0.0,
+            "matching_record_pct": 0.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 2000.0,
+              "rmse": 2000.0,
+              "max_abs_error": 2000.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 1,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 2,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 3,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 4,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 5,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 6,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 7,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 8,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 9,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 10,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              }
+            ]
+          },
+          "month": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "day": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "jday": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "hour": {
+            "tolerance": 0.01,
+            "passed": false,
+            "mismatch_count": 23,
+            "accuracy_pct": 4.17,
+            "matching_record_pct": 4.17,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 11.0,
+              "rmse": 12.773671,
+              "max_abs_error": 22.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 2,
+                "expected": 2.0,
+                "actual": 1.0,
+                "abs_diff": 1.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 3,
+                "expected": 3.0,
+                "actual": 1.0,
+                "abs_diff": 2.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 4,
+                "expected": 4.0,
+                "actual": 1.0,
+                "abs_diff": 3.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 5,
+                "expected": 5.0,
+                "actual": 1.0,
+                "abs_diff": 4.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 6,
+                "expected": 6.0,
+                "actual": 1.0,
+                "abs_diff": 5.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 7,
+                "expected": 7.0,
+                "actual": 1.0,
+                "abs_diff": 6.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 8,
+                "expected": 8.0,
+                "actual": 1.0,
+                "abs_diff": 7.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 9,
+                "expected": 9.0,
+                "actual": 1.0,
+                "abs_diff": 8.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 10,
+                "expected": 10.0,
+                "actual": 1.0,
+                "abs_diff": 9.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 11,
+                "expected": 11.0,
+                "actual": 1.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              }
+            ]
+          },
+          "H": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "ustar": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "wstar": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "VPTG": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "Zic": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "Zim": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "L": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "z0": {
+            "tolerance": 0.01,
+            "passed": false,
+            "mismatch_count": 24,
+            "accuracy_pct": 0.0,
+            "matching_record_pct": 0.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 9.1,
+              "rmse": 9.1,
+              "max_abs_error": 9.1
+            },
+            "sample_mismatches": [
+              {
+                "row": 1,
+                "expected": 0.1,
+                "actual": -9.0,
+                "abs_diff": 9.1,
+                "tolerance": 0.01
+              },
+              {
+                "row": 2,
+                "expected": 0.1,
+                "actual": -9.0,
+                "abs_diff": 9.1,
+                "tolerance": 0.01
+              },
+              {
+                "row": 3,
+                "expected": 0.1,
+                "actual": -9.0,
+                "abs_diff": 9.1,
+                "tolerance": 0.01
+              },
+              {
+                "row": 4,
+                "expected": 0.1,
+                "actual": -9.0,
+                "abs_diff": 9.1,
+                "tolerance": 0.01
+              },
+              {
+                "row": 5,
+                "expected": 0.1,
+                "actual": -9.0,
+                "abs_diff": 9.1,
+                "tolerance": 0.01
+              },
+              {
+                "row": 6,
+                "expected": 0.1,
+                "actual": -9.0,
+                "abs_diff": 9.1,
+                "tolerance": 0.01
+              },
+              {
+                "row": 7,
+                "expected": 0.1,
+                "actual": -9.0,
+                "abs_diff": 9.1,
+                "tolerance": 0.01
+              },
+              {
+                "row": 8,
+                "expected": 0.1,
+                "actual": -9.0,
+                "abs_diff": 9.1,
+                "tolerance": 0.01
+              },
+              {
+                "row": 9,
+                "expected": 0.1,
+                "actual": -9.0,
+                "abs_diff": 9.1,
+                "tolerance": 0.01
+              },
+              {
+                "row": 10,
+                "expected": 0.1,
+                "actual": -9.0,
+                "abs_diff": 9.1,
+                "tolerance": 0.01
+              }
+            ]
+          },
+          "B0": {
+            "tolerance": 0.01,
+            "passed": false,
+            "mismatch_count": 24,
+            "accuracy_pct": 0.0,
+            "matching_record_pct": 0.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 10.0,
+              "rmse": 10.0,
+              "max_abs_error": 10.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 1,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 2,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 3,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 4,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 5,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 6,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 7,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 8,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 9,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 10,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              }
+            ]
+          },
+          "R": {
+            "tolerance": 0.01,
+            "passed": false,
+            "mismatch_count": 24,
+            "accuracy_pct": 0.0,
+            "matching_record_pct": 0.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 9.375833,
+              "rmse": 9.38288,
+              "max_abs_error": 10.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 1,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 2,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 3,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 4,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 5,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 6,
+                "expected": 1.0,
+                "actual": -9.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 7,
+                "expected": 0.39,
+                "actual": -9.0,
+                "abs_diff": 9.39,
+                "tolerance": 0.01
+              },
+              {
+                "row": 8,
+                "expected": 0.21,
+                "actual": -9.0,
+                "abs_diff": 9.21,
+                "tolerance": 0.01
+              },
+              {
+                "row": 9,
+                "expected": 0.17,
+                "actual": -9.0,
+                "abs_diff": 9.17,
+                "tolerance": 0.01
+              },
+              {
+                "row": 10,
+                "expected": 0.15,
+                "actual": -9.0,
+                "abs_diff": 9.15,
+                "tolerance": 0.01
+              }
+            ]
+          },
+          "WS": {
+            "tolerance": 0.05,
+            "passed": false,
+            "mismatch_count": 14,
+            "accuracy_pct": 41.67,
+            "matching_record_pct": 41.67,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 582.75,
+              "rmse": 762.998853,
+              "max_abs_error": 999.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 11,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 12,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 13,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 14,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 15,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 16,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 17,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 18,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 19,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 20,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 0.05
+              }
+            ]
+          },
+          "WD": {
+            "tolerance": 1.0,
+            "passed": false,
+            "mismatch_count": 14,
+            "accuracy_pct": 41.67,
+            "matching_record_pct": 41.67,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 582.75,
+              "rmse": 762.998853,
+              "max_abs_error": 999.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 11,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 12,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 13,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 14,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 15,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 16,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 17,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 18,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 19,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 20,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              }
+            ]
+          },
+          "Zref": {
+            "tolerance": 0.01,
+            "passed": false,
+            "mismatch_count": 10,
+            "accuracy_pct": 58.33,
+            "matching_record_pct": 58.33,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 412.083333,
+              "rmse": 638.396755,
+              "max_abs_error": 989.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 1,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 2,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 3,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 4,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 5,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 6,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 7,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 8,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 9,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 10,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              }
+            ]
+          },
+          "Temp": {
+            "tolerance": 0.15,
+            "passed": false,
+            "mismatch_count": 22,
+            "accuracy_pct": 8.33,
+            "matching_record_pct": 8.33,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 408.120833,
+              "rmse": 533.848798,
+              "max_abs_error": 699.9
+            },
+            "sample_mismatches": [
+              {
+                "row": 3,
+                "expected": 299.1,
+                "actual": 300.1,
+                "abs_diff": 1.0,
+                "tolerance": 0.15
+              },
+              {
+                "row": 4,
+                "expected": 299.1,
+                "actual": 300.1,
+                "abs_diff": 1.0,
+                "tolerance": 0.15
+              },
+              {
+                "row": 5,
+                "expected": 299.1,
+                "actual": 300.1,
+                "abs_diff": 1.0,
+                "tolerance": 0.15
+              },
+              {
+                "row": 6,
+                "expected": 299.1,
+                "actual": 300.1,
+                "abs_diff": 1.0,
+                "tolerance": 0.15
+              },
+              {
+                "row": 7,
+                "expected": 299.1,
+                "actual": 300.1,
+                "abs_diff": 1.0,
+                "tolerance": 0.15
+              },
+              {
+                "row": 8,
+                "expected": 299.6,
+                "actual": 300.1,
+                "abs_diff": 0.5,
+                "tolerance": 0.15
+              },
+              {
+                "row": 9,
+                "expected": 301.4,
+                "actual": 300.1,
+                "abs_diff": 1.3,
+                "tolerance": 0.15
+              },
+              {
+                "row": 10,
+                "expected": 302.6,
+                "actual": 300.1,
+                "abs_diff": 2.5,
+                "tolerance": 0.15
+              },
+              {
+                "row": 11,
+                "expected": 999.0,
+                "actual": 300.1,
+                "abs_diff": 698.9,
+                "tolerance": 0.15
+              },
+              {
+                "row": 12,
+                "expected": 999.0,
+                "actual": 300.1,
+                "abs_diff": 698.9,
+                "tolerance": 0.15
+              }
+            ]
+          },
+          "Ztemp": {
+            "tolerance": 0.01,
+            "passed": false,
+            "mismatch_count": 10,
+            "accuracy_pct": 58.33,
+            "matching_record_pct": 58.33,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 412.083333,
+              "rmse": 638.396755,
+              "max_abs_error": 989.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 1,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 2,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 3,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 4,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 5,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 6,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 7,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 8,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 9,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 10,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.01
+              }
+            ]
+          },
+          "ipcode": {
+            "tolerance": 0.01,
+            "passed": false,
+            "mismatch_count": 24,
+            "accuracy_pct": 0.0,
+            "matching_record_pct": 0.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 9999.0,
+              "rmse": 9999.0,
+              "max_abs_error": 9999.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 1,
+                "expected": 9999.0,
+                "actual": 0.0,
+                "abs_diff": 9999.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 2,
+                "expected": 9999.0,
+                "actual": 0.0,
+                "abs_diff": 9999.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 3,
+                "expected": 9999.0,
+                "actual": 0.0,
+                "abs_diff": 9999.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 4,
+                "expected": 9999.0,
+                "actual": 0.0,
+                "abs_diff": 9999.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 5,
+                "expected": 9999.0,
+                "actual": 0.0,
+                "abs_diff": 9999.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 6,
+                "expected": 9999.0,
+                "actual": 0.0,
+                "abs_diff": 9999.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 7,
+                "expected": 9999.0,
+                "actual": 0.0,
+                "abs_diff": 9999.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 8,
+                "expected": 9999.0,
+                "actual": 0.0,
+                "abs_diff": 9999.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 9,
+                "expected": 9999.0,
+                "actual": 0.0,
+                "abs_diff": 9999.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 10,
+                "expected": 9999.0,
+                "actual": 0.0,
+                "abs_diff": 9999.0,
+                "tolerance": 0.01
+              }
+            ]
+          },
+          "pamt": {
+            "tolerance": 0.05,
+            "passed": false,
+            "mismatch_count": 24,
+            "accuracy_pct": 0.0,
+            "matching_record_pct": 0.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 9.0,
+              "rmse": 9.0,
+              "max_abs_error": 9.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 1,
+                "expected": -9.0,
+                "actual": 0.0,
+                "abs_diff": 9.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 2,
+                "expected": -9.0,
+                "actual": 0.0,
+                "abs_diff": 9.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 3,
+                "expected": -9.0,
+                "actual": 0.0,
+                "abs_diff": 9.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 4,
+                "expected": -9.0,
+                "actual": 0.0,
+                "abs_diff": 9.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 5,
+                "expected": -9.0,
+                "actual": 0.0,
+                "abs_diff": 9.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 6,
+                "expected": -9.0,
+                "actual": 0.0,
+                "abs_diff": 9.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 7,
+                "expected": -9.0,
+                "actual": 0.0,
+                "abs_diff": 9.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 8,
+                "expected": -9.0,
+                "actual": 0.0,
+                "abs_diff": 9.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 9,
+                "expected": -9.0,
+                "actual": 0.0,
+                "abs_diff": 9.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 10,
+                "expected": -9.0,
+                "actual": 0.0,
+                "abs_diff": 9.0,
+                "tolerance": 0.05
+              }
+            ]
+          },
+          "rh": {
+            "tolerance": 1.0,
+            "passed": false,
+            "mismatch_count": 20,
+            "accuracy_pct": 16.67,
+            "matching_record_pct": 16.67,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 536.375,
+              "rmse": 700.595253,
+              "max_abs_error": 918.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 4,
+                "expected": 85.0,
+                "actual": 82.0,
+                "abs_diff": 3.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 5,
+                "expected": 85.0,
+                "actual": 83.0,
+                "abs_diff": 2.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 6,
+                "expected": 85.0,
+                "actual": 83.0,
+                "abs_diff": 2.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 8,
+                "expected": 80.0,
+                "actual": 82.0,
+                "abs_diff": 2.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 9,
+                "expected": 75.0,
+                "actual": 82.0,
+                "abs_diff": 7.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 10,
+                "expected": 70.0,
+                "actual": 82.0,
+                "abs_diff": 12.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 11,
+                "expected": 999.0,
+                "actual": 82.0,
+                "abs_diff": 917.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 12,
+                "expected": 999.0,
+                "actual": 81.0,
+                "abs_diff": 918.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 13,
+                "expected": 999.0,
+                "actual": 81.0,
+                "abs_diff": 918.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 14,
+                "expected": 999.0,
+                "actual": 81.0,
+                "abs_diff": 918.0,
+                "tolerance": 1.0
+              }
+            ]
+          },
+          "pres": {
+            "tolerance": 1.0,
+            "passed": false,
+            "mismatch_count": 17,
+            "accuracy_pct": 29.17,
+            "matching_record_pct": 29.17,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 57738.958333,
+              "rmse": 75597.496492,
+              "max_abs_error": 98981.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 6,
+                "expected": 1018.0,
+                "actual": 1020.0,
+                "abs_diff": 2.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 7,
+                "expected": 1018.0,
+                "actual": 1020.0,
+                "abs_diff": 2.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 8,
+                "expected": 1018.0,
+                "actual": 1020.0,
+                "abs_diff": 2.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 11,
+                "expected": 99999.0,
+                "actual": 1019.0,
+                "abs_diff": 98980.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 12,
+                "expected": 99999.0,
+                "actual": 1019.0,
+                "abs_diff": 98980.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 13,
+                "expected": 99999.0,
+                "actual": 1019.0,
+                "abs_diff": 98980.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 14,
+                "expected": 99999.0,
+                "actual": 1019.0,
+                "abs_diff": 98980.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 15,
+                "expected": 99999.0,
+                "actual": 1019.0,
+                "abs_diff": 98980.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 16,
+                "expected": 99999.0,
+                "actual": 1019.0,
+                "abs_diff": 98980.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 17,
+                "expected": 99999.0,
+                "actual": 1019.0,
+                "abs_diff": 98980.0,
+                "tolerance": 1.0
+              }
+            ]
+          },
+          "ccvr": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          }
+        }
+      }
+    },
+    {
+      "file_type": "PFL",
+      "expected_file": "C:\\Users\\DINESH\\Desktop\\lab SMSLA\\verifier\\expected_output\\pfl\\SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2_20261225T162917Z_438159_reference.pfl",
+      "actual_file": "C:\\Users\\DINESH\\Desktop\\lab SMSLA\\verifier\\actual_output\\pfl\\generated.pfl",
+      "passed": false,
+      "expected_validation": {
+        "file": "C:\\Users\\DINESH\\Desktop\\lab SMSLA\\verifier\\expected_output\\pfl\\SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2_20261225T162917Z_438159_reference.pfl",
+        "record_count": 24,
+        "is_valid": true,
+        "errors": []
+      },
+      "actual_validation": {
+        "file": "C:\\Users\\DINESH\\Desktop\\lab SMSLA\\verifier\\actual_output\\pfl\\generated.pfl",
+        "record_count": 120,
+        "is_valid": true,
+        "errors": []
+      },
+      "structural": {
+        "passed": false,
+        "expected_rows": 24,
+        "actual_rows": 120,
+        "row_count_match": false,
+        "column_count_mismatches": []
+      },
+      "numeric": {
+        "passed": false,
+        "rows_compared": 24,
+        "fields": {
+          "year": {
+            "tolerance": 0.01,
+            "passed": false,
+            "mismatch_count": 24,
+            "accuracy_pct": 0.0,
+            "matching_record_pct": 0.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 2000.0,
+              "rmse": 2000.0,
+              "max_abs_error": 2000.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 1,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 2,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 3,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 4,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 5,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 6,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 7,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 8,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 9,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 10,
+                "expected": 2026.0,
+                "actual": 26.0,
+                "abs_diff": 2000.0,
+                "tolerance": 0.01
+              }
+            ]
+          },
+          "month": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "day": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "hour": {
+            "tolerance": 0.01,
+            "passed": false,
+            "mismatch_count": 23,
+            "accuracy_pct": 4.17,
+            "matching_record_pct": 4.17,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 11.0,
+              "rmse": 12.773671,
+              "max_abs_error": 22.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 2,
+                "expected": 2.0,
+                "actual": 1.0,
+                "abs_diff": 1.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 3,
+                "expected": 3.0,
+                "actual": 1.0,
+                "abs_diff": 2.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 4,
+                "expected": 4.0,
+                "actual": 1.0,
+                "abs_diff": 3.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 5,
+                "expected": 5.0,
+                "actual": 1.0,
+                "abs_diff": 4.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 6,
+                "expected": 6.0,
+                "actual": 1.0,
+                "abs_diff": 5.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 7,
+                "expected": 7.0,
+                "actual": 1.0,
+                "abs_diff": 6.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 8,
+                "expected": 8.0,
+                "actual": 1.0,
+                "abs_diff": 7.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 9,
+                "expected": 9.0,
+                "actual": 1.0,
+                "abs_diff": 8.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 10,
+                "expected": 10.0,
+                "actual": 1.0,
+                "abs_diff": 9.0,
+                "tolerance": 0.01
+              },
+              {
+                "row": 11,
+                "expected": 11.0,
+                "actual": 1.0,
+                "abs_diff": 10.0,
+                "tolerance": 0.01
+              }
+            ]
+          },
+          "height": {
+            "tolerance": 0.1,
+            "passed": false,
+            "mismatch_count": 24,
+            "accuracy_pct": 0.0,
+            "matching_record_pct": 0.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 989.0,
+              "rmse": 989.0,
+              "max_abs_error": 989.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 1,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.1
+              },
+              {
+                "row": 2,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.1
+              },
+              {
+                "row": 3,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.1
+              },
+              {
+                "row": 4,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.1
+              },
+              {
+                "row": 5,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.1
+              },
+              {
+                "row": 6,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.1
+              },
+              {
+                "row": 7,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.1
+              },
+              {
+                "row": 8,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.1
+              },
+              {
+                "row": 9,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.1
+              },
+              {
+                "row": 10,
+                "expected": 10.0,
+                "actual": 999.0,
+                "abs_diff": 989.0,
+                "tolerance": 0.1
+              }
+            ]
+          },
+          "top_flag": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "WD": {
+            "tolerance": 1.0,
+            "passed": false,
+            "mismatch_count": 24,
+            "accuracy_pct": 0.0,
+            "matching_record_pct": 0.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 999.0,
+              "rmse": 999.0,
+              "max_abs_error": 999.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 1,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 2,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 3,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 4,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 5,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 6,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 7,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 8,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 9,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              },
+              {
+                "row": 10,
+                "expected": 999.0,
+                "actual": 0.0,
+                "abs_diff": 999.0,
+                "tolerance": 1.0
+              }
+            ]
+          },
+          "WS": {
+            "tolerance": 0.05,
+            "passed": false,
+            "mismatch_count": 24,
+            "accuracy_pct": 0.0,
+            "matching_record_pct": 0.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 99.0,
+              "rmse": 99.0,
+              "max_abs_error": 99.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 1,
+                "expected": 99.0,
+                "actual": 0.0,
+                "abs_diff": 99.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 2,
+                "expected": 99.0,
+                "actual": 0.0,
+                "abs_diff": 99.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 3,
+                "expected": 99.0,
+                "actual": 0.0,
+                "abs_diff": 99.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 4,
+                "expected": 99.0,
+                "actual": 0.0,
+                "abs_diff": 99.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 5,
+                "expected": 99.0,
+                "actual": 0.0,
+                "abs_diff": 99.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 6,
+                "expected": 99.0,
+                "actual": 0.0,
+                "abs_diff": 99.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 7,
+                "expected": 99.0,
+                "actual": 0.0,
+                "abs_diff": 99.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 8,
+                "expected": 99.0,
+                "actual": 0.0,
+                "abs_diff": 99.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 9,
+                "expected": 99.0,
+                "actual": 0.0,
+                "abs_diff": 99.0,
+                "tolerance": 0.05
+              },
+              {
+                "row": 10,
+                "expected": 99.0,
+                "actual": 0.0,
+                "abs_diff": 99.0,
+                "tolerance": 0.05
+              }
+            ]
+          },
+          "Temp": {
+            "tolerance": 0.15,
+            "passed": false,
+            "mismatch_count": 22,
+            "accuracy_pct": 8.33,
+            "matching_record_pct": 8.33,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 42.430417,
+              "rmse": 55.050644,
+              "max_abs_error": 73.0
+            },
+            "sample_mismatches": [
+              {
+                "row": 3,
+                "expected": 26.0,
+                "actual": 27.0,
+                "abs_diff": 1.0,
+                "tolerance": 0.15
+              },
+              {
+                "row": 4,
+                "expected": 26.0,
+                "actual": 27.0,
+                "abs_diff": 1.0,
+                "tolerance": 0.15
+              },
+              {
+                "row": 5,
+                "expected": 26.0,
+                "actual": 27.0,
+                "abs_diff": 1.0,
+                "tolerance": 0.15
+              },
+              {
+                "row": 6,
+                "expected": 26.0,
+                "actual": 27.0,
+                "abs_diff": 1.0,
+                "tolerance": 0.15
+              },
+              {
+                "row": 7,
+                "expected": 26.0,
+                "actual": 27.0,
+                "abs_diff": 1.0,
+                "tolerance": 0.15
+              },
+              {
+                "row": 8,
+                "expected": 26.42,
+                "actual": 27.0,
+                "abs_diff": 0.58,
+                "tolerance": 0.15
+              },
+              {
+                "row": 9,
+                "expected": 28.25,
+                "actual": 27.0,
+                "abs_diff": 1.25,
+                "tolerance": 0.15
+              },
+              {
+                "row": 10,
+                "expected": 29.42,
+                "actual": 27.0,
+                "abs_diff": 2.42,
+                "tolerance": 0.15
+              },
+              {
+                "row": 11,
+                "expected": 99.0,
+                "actual": 27.0,
+                "abs_diff": 72.0,
+                "tolerance": 0.15
+              },
+              {
+                "row": 12,
+                "expected": 99.0,
+                "actual": 27.0,
+                "abs_diff": 72.0,
+                "tolerance": 0.15
+              }
+            ]
+          },
+          "sigma_theta": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          },
+          "sigma_w": {
+            "tolerance": 0.01,
+            "passed": true,
+            "mismatch_count": 0,
+            "accuracy_pct": 100.0,
+            "matching_record_pct": 100.0,
+            "missing_record_pct": 0.0,
+            "metrics": {
+              "count": 24,
+              "mae": 0.0,
+              "rmse": 0.0,
+              "max_abs_error": 0.0
+            },
+            "sample_mismatches": []
+          }
+        }
+      }
+    }
+  ]
+}

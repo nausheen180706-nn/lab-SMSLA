@@ -1,0 +1,167 @@
+{
+  "timestamp": [
+    "date",
+    "datetime",
+    "date_time",
+    "time",
+    "recorded_at",
+    "created_at",
+    "measurement_time",
+    "sample_date",
+    "date & time"
+  ],
+  "sample_id": [
+    "id",
+    "sample_no",
+    "sample_number",
+    "sample_code",
+    "batch_id",
+    "lab_id",
+    "station_id"
+  ],
+  "temperature": [
+    "temp",
+    "air_temp",
+    "air_temperature",
+    "ambient_temp",
+    "temp_c",
+    "temperature_c",
+    "water_temp"
+  ],
+  "humidity": [
+    "rh",
+    "hum",
+    "rel_humidity",
+    "relative_humidity",
+    "humidity_pct",
+    "humidity_%"
+  ],
+  "pressure": [
+    "barometer",
+    "barometric_pressure",
+    "air_pressure",
+    "absolute_pressure",
+    "atm_pressure",
+    "pressure_hpa",
+    "pressure_mbar",
+    "baro"
+  ],
+  "wind_speed": [
+    "wind_spd",
+    "avg_wind_speed",
+    "ws",
+    "wind_velocity",
+    "wind_speed_mps",
+    "wind_speed_kmh"
+  ],
+  "wind_direction": [
+    "wind_dir",
+    "avg_wind_dir",
+    "prevailing_wind_dir",
+    "wd",
+    "wind_bearing",
+    "wind_deg"
+  ],
+  "rainfall": [
+    "rain",
+    "precipitation",
+    "precip",
+    "rain_mm",
+    "rainfall_mm"
+  ],
+  "solar_radiation": [
+    "solar",
+    "solar_rad",
+    "irradiance",
+    "radiation",
+    "uv_index"
+  ],
+  "ph": [
+    "ph_value",
+    "ph_level",
+    "acidity"
+  ],
+  "conductivity": [
+    "ec",
+    "electrical_conductivity",
+    "cond",
+    "conductivity_us_cm"
+  ],
+  "turbidity": [
+    "turb",
+    "turbidity_ntu",
+    "ntu"
+  ],
+  "dissolved_oxygen": [
+    "do",
+    "do_mg_l",
+    "oxygen",
+    "dissolved_o2"
+  ],
+  "tds": [
+    "total_dissolved_solids",
+    "tds_ppm",
+    "tds_mg_l"
+  ],
+  "remarks": [
+    "notes",
+    "comment",
+    "comments",
+    "observation",
+    "observations",
+    "status"
+  ],
+  "date": [
+    "obs_date",
+    "measurement_date",
+    "day"
+  ],
+  "time": [
+    "obs_time",
+    "measurement_time_only",
+    "hour"
+  ],
+  "height": [
+    "sensor_height",
+    "anemometer_height",
+    "zref",
+    "level_m",
+    "elevation_m"
+  ],
+  "cloud_cover": [
+    "cloud",
+    "clouds",
+    "sky_cover",
+    "ccvr"
+  ],
+  "sigma_theta": [
+    "sig_theta",
+    "wd_std",
+    "sigma_a"
+  ],
+  "sigma_w": [
+    "sig_w",
+    "w_std"
+  ],
+  "sensible_heat_flux": [
+    "heat_flux",
+    "h0"
+  ],
+  "friction_velocity": [
+    "ustar",
+    "u_star"
+  ],
+  "mixing_height": [
+    "zic",
+    "zim",
+    "pbl_height"
+  ],
+  "monin_obukhov_length": [
+    "obukhov_length",
+    "l_length"
+  ],
+  "surface_roughness": [
+    "z0",
+    "roughness_length"
+  ]
+}

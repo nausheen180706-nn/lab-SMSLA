@@ -1,0 +1,14 @@
+{
+  "default_tolerance": 0.01,
+  "field_tolerances": {
+    "WS": 0.05,
+    "WD": 1.0,
+    "Temp": 0.15,
+    "rh": 1.0,
+    "pres": 1.0,
+    "pamt": 0.05,
+    "height": 0.1
+  },
+  "strict_row_count_match": true,
+  "strict_timestamp_match": true
+}

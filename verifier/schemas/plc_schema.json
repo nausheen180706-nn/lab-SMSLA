@@ -1,0 +1,18 @@
+{
+  "format": "LAB_SMSLA_CUSTOM_PLC",
+  "header_lines": 0,
+  "expected_columns": 11,
+  "columns": [
+    {"index": 0, "name": "year", "type": "int", "min": 0, "max": 9999},
+    {"index": 1, "name": "month", "type": "int", "min": 1, "max": 12},
+    {"index": 2, "name": "day", "type": "int", "min": 1, "max": 31},
+    {"index": 3, "name": "hour", "type": "int", "min": 1, "max": 24},
+    {"index": 4, "name": "height", "type": "float", "min": 0.0, "max": 4000.0, "missing": 999.0},
+    {"index": 5, "name": "top_flag", "type": "int", "allowed": [0, 1]},
+    {"index": 6, "name": "WD", "type": "float", "min": 0.0, "max": 360.0, "missing": 999.0},
+    {"index": 7, "name": "WS", "type": "float", "min": 0.0, "max": 120.0, "missing": 999.0},
+    {"index": 8, "name": "Temp", "type": "float", "min": -80.0, "max": 60.0, "missing": 99.0},
+    {"index": 9, "name": "sigma_theta", "type": "float", "min": 0.0, "max": 180.0, "missing": 99.0},
+    {"index": 10, "name": "sigma_w", "type": "float", "min": 0.0, "max": 20.0, "missing": 99.0}
+  ]
+}

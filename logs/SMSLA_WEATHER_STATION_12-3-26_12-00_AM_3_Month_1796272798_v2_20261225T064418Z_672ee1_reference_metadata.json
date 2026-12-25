@@ -1,0 +1,23 @@
+{
+  "generated_at_utc": "2026-12-25T06:44:19.427637+00:00",
+  "stem": "SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2_20261225T064418Z_672ee1",
+  "aermet": {
+    "version": "26135",
+    "status": "SUCCESS",
+    "exit_code": 0,
+    "sfc_valid": true,
+    "pfl_valid": true,
+    "missing_requirements": [
+      "Upper-air sounding data (UPPERAIR pathway) is not provided; AERMET METPREP requires upper-air soundings to compute boundary-layer/PFL parameters."
+    ],
+    "fatal_messages": []
+  },
+  "aermap": {
+    "status": "SKIPPED",
+    "reason": "No terrain configuration provided."
+  },
+  "saved_references": {
+    "sfc": "C:\\Users\\DINESH\\Desktop\\lab SMSLA\\verifier\\expected_output\\sfc\\SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2_20261225T064418Z_672ee1_reference.sfc",
+    "pfl": "C:\\Users\\DINESH\\Desktop\\lab SMSLA\\verifier\\expected_output\\pfl\\SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2_20261225T064418Z_672ee1_reference.pfl"
+  }
+}

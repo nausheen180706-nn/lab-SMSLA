@@ -1,0 +1,13 @@
+=============================================================
+AERMET OUTPUT ANALYSIS REPORT: SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2
+=============================================================
+AERMET Directory      : C:\Users\DINESH\Desktop\lab SMSLA\AERMET
+AERMET Executable     : C:\Users\DINESH\Desktop\lab SMSLA\AERMET\executable\aermet.exe (staged at C:\Users\DINESH\Desktop\lab SMSLA\AERMET\working\SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2 (exe available=True))
+Input Rows            : 120
+SFC Records           : 120 (valid=True)
+PLC Records           : 0 (valid=True)
+Max Temp Diff (K)     : 0.0500
+Max Wind Spd Diff(m/s): 0.0000
+Max Press Diff (mb)   : 0.0000
+Missing Codes Summary : {'sfc_missing_ws': 0, 'sfc_missing_wd': 0, 'sfc_missing_temp': 0, 'sfc_missing_rh': 0, 'sfc_missing_press': 0}
+Issues                : None
