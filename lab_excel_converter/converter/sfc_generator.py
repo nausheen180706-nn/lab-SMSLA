@@ -207,6 +207,7 @@ def generate_sfc_file(
         if z0 is None and epa_format:
             z0 = default_z0
         b0 = default_b0 if epa_format and default_b0 is not None else MISSING_B0
+        r_val = 1.00 if epa_format else MISSING_R
 
         ws = _convert_wind_speed_to_mps(_to_float(row.get("wind_speed")), units.get("wind_speed"))
         wd = _to_wind_direction(row.get("wind_direction"))
@@ -221,7 +222,11 @@ def generate_sfc_file(
 
         precip_raw = _to_float(row.get("rainfall"))
         precip = _convert_precip_to_mm(precip_raw, units.get("rainfall"))
-        pcode = MISSING_PCODE if precip_raw is None else (11 if precip > 0 else 0)
+        if epa_format and (precip_raw is None or precip <= 0):
+            pcode = MISSING_PCODE
+            precip = -9.00
+        else:
+            pcode = MISSING_PCODE if precip_raw is None else (11 if precip > 0 else 0)
 
         rh = _to_float(row.get("humidity"))
         rh_val = int(round(rh)) if rh is not None else MISSING_RH
@@ -243,7 +248,7 @@ def generate_sfc_file(
             f"{(int(round(zi)) if zi is not None else MISSING_ZI):5d} "
             f"{(l_val if l_val is not None else MISSING_L):8.1f} "
             f"{(z0 if z0 is not None else MISSING_Z0):6.4f} "
-            f"{b0:6.2f} {MISSING_R:6.2f} "
+            f"{b0:6.2f} {r_val:6.2f} "
             f"{ws:7.2f} {wd_val:6.1f} {zref_val:6.1f} {temp_k:6.1f} {ztemp_val:6.1f} "
             f"{pcode:5d} {precip:6.2f} {rh_val:5d} {press_val:5d} {ccvr_val:5d}{trailing}"
         )

@@ -11,6 +11,8 @@ lab_excel_converter/models/**/model.safetensors
 AERMET/working/
 AERMAP/working/
 AERMOD/working/
-logs/*.log
+logs/
+*SMSLA_WEATHER*
+*SMSLA_Weather*
 .DS_Store
 Thumbs.db

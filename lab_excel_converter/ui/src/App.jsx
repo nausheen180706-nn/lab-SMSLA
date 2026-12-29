@@ -344,6 +344,28 @@ export default function App() {
                     </div>
                   </div>
 
+                  {result.verification?.comparisons?.some((c) => !c.passed) && (
+                    <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1.5">
+                      <div className="font-semibold">Verification Failure Reasoning</div>
+                      {result.verification.comparisons
+                        .filter((c) => !c.passed)
+                        .map((c) => {
+                          const failedFields = Object.entries(c.numeric?.fields || {})
+                            .filter(([, v]) => !v.passed)
+                            .map(([k, v]) => `${k} (${v.accuracy_pct?.toFixed(1)}% match, ${v.mismatch_count} mismatches)`)
+                          return (
+                            <div key={c.file_type} className="text-amber-800">
+                              <span className="font-semibold">{c.file_type}:</span>{' '}
+                              {!c.structural?.passed && 'Structural mismatch (row/column count). '}
+                              {failedFields.length > 0
+                                ? `Numeric tolerance exceeded on: ${failedFields.join(', ')}.`
+                                : 'Comparison did not pass.'}
+                            </div>
+                          )
+                        })}
+                    </div>
+                  )}
+
                   {result.downloads?.length > 0 && (
                     <div className="flex flex-wrap gap-2">
                       {result.downloads.map((f) => (
