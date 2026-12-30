@@ -325,7 +325,7 @@ export default function App() {
 
               {result && (
                 <div className="space-y-3">
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
                     <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
                       <div className="text-slate-500">Observations</div>
                       <div className="font-bold text-slate-900 mt-0.5">{result.observation_count}</div>
@@ -337,10 +337,6 @@ export default function App() {
                     <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
                       <div className="text-slate-500 mb-1">EPA AERMET</div>
                       <StatusBadge status={result.aermet?.status} />
-                    </div>
-                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                      <div className="text-slate-500 mb-1">Verifier</div>
-                      <StatusBadge status={result.status} />
                     </div>
                   </div>
 

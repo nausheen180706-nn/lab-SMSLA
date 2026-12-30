@@ -86,7 +86,11 @@ def load_semantic_model(model_dir: Path) -> Any | None:
     if not model_dir.exists():
         logger.warning("Semantic model directory not found at %s.", model_dir)
         return None
-    return _SentenceTransformer(str(model_dir))
+    try:
+        return _SentenceTransformer(str(model_dir))
+    except Exception as exc:
+        logger.warning("Failed to load semantic model from %s (%s); using exact/alias matching.", model_dir, exc)
+        return None
 
 
 def map_worksheet_columns(
