@@ -203,6 +203,12 @@ def run_environmental_pipeline(
     """
     start_t = time.perf_counter()
     cfg = config or load_pipeline_config()
+    if upperair_file is None:
+        ua_dir = Path(__file__).resolve().parents[1] / "upper_air_data"
+        if ua_dir.exists():
+            ua_files = sorted(ua_dir.glob("*-data.txt"), key=lambda p: p.stat().st_mtime, reverse=True)
+            if ua_files:
+                upperair_file = ua_files[0]
     stem = input_path.stem
     run_job_id = job_id or f"{stem}_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{uuid.uuid4().hex[:6]}"
 

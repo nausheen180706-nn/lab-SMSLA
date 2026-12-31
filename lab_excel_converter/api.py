@@ -970,3 +970,37 @@ def get_history() -> list[dict[str, Any]]:
         except Exception:
             continue
     return entries
+
+
+@app.get("/api/upper-air/status")
+def get_upper_air_status() -> dict[str, Any]:
+    from converter.igra_parser import parse_igra_file
+    ua_dir = BASE_DIR / "upper_air_data"
+    if not ua_dir.exists():
+        return {"files": []}
+    files = []
+    for p in sorted(ua_dir.glob("*-data.txt"), key=lambda x: x.stat().st_mtime, reverse=True):
+        summary = parse_igra_file(p).to_dict()
+        summary["filename"] = p.name
+        summary["size_bytes"] = p.stat().st_size
+        files.append(summary)
+    return {"files": files}
+
+
+@app.post("/api/upper-air/fetch")
+def fetch_upper_air_endpoint(station_id: str = "INM00043346", year: int = 2026, refresh: bool = False) -> dict[str, Any]:
+    from converter.igra_parser import parse_igra_file
+    from fetch_upper_air import fetch_upper_air
+    ua_dir = BASE_DIR / "upper_air_data"
+    cached = ua_dir / f"{station_id}-data.txt"
+    if not cached.exists() or refresh:
+        try:
+            fetch_upper_air(station_id=station_id, year=year)
+        except Exception as exc:
+            raise HTTPException(status_code=502, detail=f"Failed to fetch NOAA IGRA data: {exc}") from exc
+    if not cached.exists():
+        raise HTTPException(status_code=404, detail=f"IGRA data file not found for {station_id}.")
+    summary = parse_igra_file(cached).to_dict()
+    summary["filename"] = cached.name
+    summary["cached"] = not refresh
+    return summary

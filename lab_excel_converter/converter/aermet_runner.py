@@ -272,10 +272,15 @@ def stage_aermet_inputs(
         f"   MESSAGES  {stem}_message.txt",
     ]
     if upperair_file is not None and upperair_file.exists():
+        from converter.igra_parser import parse_igra_file
+        igra_meta = parse_igra_file(upperair_file)
+        ua_id = "".join(ch for ch in igra_meta.station_id if ch.isdigit())[-5:] or "43346"
+        ua_elev = float(station.get("elevation_m", 0.0))
         inp_lines.extend([
             "UPPERAIR",
-            f"   DATA      {upperair_file}",
+            f"   DATA      {upperair_file} IGRA",
             f"   XDATES    {start_date} TO {end_date}",
+            f"   LOCATION  {ua_id} {igra_meta.latitude} {igra_meta.longitude} 0 {ua_elev:.1f}",
         ])
     if surface_file is not None and surface_file.exists():
         inp_lines.extend([

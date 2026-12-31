@@ -1,2 +1,3 @@
 file_type,expected_file,actual_file,passed,expected_rows,actual_rows,expected_valid,actual_valid,structural_passed,numeric_passed
-SFC,SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2_20261231T120622Z_9fc1a1_reference.sfc,SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2.sfc,False,24,24,True,True,True,False
+SFC,SMSLA_Weather_Station_Test_Sample_03_20261231T143209Z_2c4c01_reference.sfc,SMSLA_Weather_Station_Test_Sample_03.sfc,False,24,24,True,True,True,False
+PLC,plc_schema.json (LAB_SMSLA_CUSTOM_PLC),SMSLA_Weather_Station_Test_Sample_03.plc,True,10,10,True,True,True,True

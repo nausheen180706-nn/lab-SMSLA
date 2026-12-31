@@ -25,7 +25,7 @@ MISSING_WD = 999.0
 MISSING_ZREF = 999.0
 MISSING_TEMP_K = 999.0
 MISSING_ZTEMP = 999.0
-MISSING_PCODE = 9999
+MISSING_PCODE = 99  # Table C-4: 0=none, 11=liquid, 22=frozen, 99=missing
 MISSING_PRECIP = 999.00
 MISSING_RH = 999
 MISSING_PRESS = 9999
@@ -137,7 +137,14 @@ def _aggregate_hourly_for_sfc(
                 row_out[col] = float(vals.mean()) if not vals.empty else None
         if "wind_direction" in grp.columns:
             wd_vals = [w for w in (_to_wind_direction(v) for v in grp["wind_direction"]) if w is not None]
-            row_out["wind_direction"] = sum(wd_vals) / len(wd_vals) if wd_vals else None
+            if wd_vals:
+                import math
+                sin_sum = sum(math.sin(math.radians(w)) for w in wd_vals)
+                cos_sum = sum(math.cos(math.radians(w)) for w in wd_vals)
+                avg_deg = math.degrees(math.atan2(sin_sum, cos_sum)) % 360.0
+                row_out["wind_direction"] = avg_deg
+            else:
+                row_out["wind_direction"] = None
         if "rainfall" in grp.columns:
             r_vals = pd.to_numeric(grp["rainfall"], errors="coerce").dropna()
             row_out["rainfall"] = float(r_vals.sum()) if not r_vals.empty else None
@@ -200,7 +207,7 @@ def generate_sfc_file(
             z0_val = default_z0 if (epa_format and default_z0 is not None) else MISSING_Z0
             b0_val = default_b0 if (epa_format and default_b0 is not None) else MISSING_B0
             r_val = float(meta.get("albedo", 0.16)) if epa_format else MISSING_R
-            yr_str = f"{yr:4d}" if epa_format else f" {yr:2d}"
+            yr_str = f" {yr:2d}"
             return (
                 f"{yr_str} {mo:2d} {dy:2d} {jdy:3d} {hr:2d} "
                 f"{MISSING_H:6.1f} {MISSING_USTAR:6.3f} {MISSING_WSTAR:6.3f} {MISSING_VPTG:6.3f} "
@@ -217,8 +224,8 @@ def generate_sfc_file(
         z0 = _to_float(row.get("surface_roughness"))
         if z0 is None and epa_format:
             z0 = default_z0
-        b0 = default_b0 if epa_format and default_b0 is not None else MISSING_B0
-        r_val = 1.00 if epa_format else MISSING_R
+        b0 = default_b0 if default_b0 is not None else MISSING_B0
+        r_val = MISSING_R
 
         ws = _convert_wind_speed_to_mps(_to_float(row.get("wind_speed")), units.get("wind_speed"))
         wd = _to_wind_direction(row.get("wind_direction"))
@@ -255,7 +262,7 @@ def generate_sfc_file(
         ccvr = _to_float(row.get("cloud_cover"))
         ccvr_val = int(round(ccvr)) if ccvr is not None else (-9 if epa_format else MISSING_CCVR)
 
-        yr_str = f"{yr:4d}" if epa_format else f" {yr:2d}"
+        yr_str = f" {yr:2d}"
         if epa_format:
             return (
                 f"{yr_str} {mo:2d} {dy:2d} {jdy:3d} {hr:2d} "
