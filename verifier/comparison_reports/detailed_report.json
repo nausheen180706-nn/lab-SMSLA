@@ -1,14 +1,14 @@
 {
-  "status": "PARTIAL PASS",
+  "status": "FAIL",
   "overall_passed": false,
   "comparisons": [
     {
       "file_type": "SFC",
-      "expected_file": "D:\\SMSLA_CONVERTOR\\verifier\\expected_output\\sfc\\SMSLA_Weather_Station_Test_Sample_03_20261231T143209Z_2c4c01_reference.sfc",
+      "expected_file": "D:\\SMSLA_CONVERTOR\\verifier\\expected_output\\sfc\\SMSLA_Weather_Station_Test_Sample_03_20261231T150848Z_18d3e7_reference.sfc",
       "actual_file": "D:\\SMSLA_CONVERTOR\\lab_excel_converter\\output\\generated_sfc\\SMSLA_Weather_Station_Test_Sample_03.sfc",
       "passed": false,
       "expected_validation": {
-        "file": "D:\\SMSLA_CONVERTOR\\verifier\\expected_output\\sfc\\SMSLA_Weather_Station_Test_Sample_03_20261231T143209Z_2c4c01_reference.sfc",
+        "file": "D:\\SMSLA_CONVERTOR\\verifier\\expected_output\\sfc\\SMSLA_Weather_Station_Test_Sample_03_20261231T150848Z_18d3e7_reference.sfc",
         "record_count": 24,
         "is_valid": true,
         "errors": []
@@ -623,32 +623,6 @@
             "sample_mismatches": []
           }
         }
-      }
-    },
-    {
-      "file_type": "PLC",
-      "expected_file": "plc_schema.json (LAB_SMSLA_CUSTOM_PLC)",
-      "actual_file": "D:\\SMSLA_CONVERTOR\\lab_excel_converter\\output\\generated_plc\\SMSLA_Weather_Station_Test_Sample_03.plc",
-      "passed": true,
-      "expected_validation": {
-        "is_valid": true,
-        "errors": []
-      },
-      "actual_validation": {
-        "file": "D:\\SMSLA_CONVERTOR\\lab_excel_converter\\output\\generated_plc\\SMSLA_Weather_Station_Test_Sample_03.plc",
-        "record_count": 10,
-        "is_valid": true,
-        "errors": []
-      },
-      "structural": {
-        "passed": true,
-        "expected_rows": 10,
-        "actual_rows": 10
-      },
-      "numeric": {
-        "passed": true,
-        "rows_compared": 10,
-        "fields": {}
       }
     }
   ]
