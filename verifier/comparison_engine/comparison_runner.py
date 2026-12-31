@@ -111,6 +111,7 @@ def run_verification(
     act_aermap: Path | None = None,
     exp_aermod: Path | None = None,
     act_aermod: Path | None = None,
+    allow_default_expected: bool = True,
 ) -> dict[str, Any]:
     """Compare expected vs. actual SFC/PFL/PLC/AERMAP/AERMOD files and write JSON, CSV, and HTML reports."""
     schemas_dir = verifier_root / "schemas"
@@ -120,15 +121,16 @@ def run_verification(
     plc_schema = load_json_file(plc_schema_path) if plc_schema_path.exists() else pfl_schema
     rules = load_json_file(schemas_dir / "comparison_rules.json")
 
-    exp_sfc = exp_sfc or (verifier_root / "expected_output" / "sfc" / "reference.sfc")
-    act_sfc = act_sfc or (verifier_root / "actual_output" / "sfc" / "generated.sfc")
-    # Only compare PFL when both expected and actual PFL paths are explicitly available (never compare PLC as PFL)
-    exp_plc = exp_plc or (verifier_root / "expected_output" / "plc" / "reference.plc")
-    act_plc = act_plc or (verifier_root / "actual_output" / "plc" / "generated.plc")
-    exp_aermap = exp_aermap or (verifier_root / "expected_output" / "aermap" / "reference.rou")
-    act_aermap = act_aermap or (verifier_root / "actual_output" / "aermap" / "generated.rou")
-    exp_aermod = exp_aermod or (verifier_root / "expected_output" / "aermod" / "reference.plt")
-    act_aermod = act_aermod or (verifier_root / "actual_output" / "aermod" / "generated.plt")
+    if allow_default_expected:
+        exp_sfc = exp_sfc or (verifier_root / "expected_output" / "sfc" / "reference.sfc")
+        act_sfc = act_sfc or (verifier_root / "actual_output" / "sfc" / "generated.sfc")
+        # Only compare PFL when both expected and actual PFL paths are explicitly available (never compare PLC as PFL)
+        exp_plc = exp_plc or (verifier_root / "expected_output" / "plc" / "reference.plc")
+        act_plc = act_plc or (verifier_root / "actual_output" / "plc" / "generated.plc")
+        exp_aermap = exp_aermap or (verifier_root / "expected_output" / "aermap" / "reference.rou")
+        act_aermap = act_aermap or (verifier_root / "actual_output" / "aermap" / "generated.rou")
+        exp_aermod = exp_aermod or (verifier_root / "expected_output" / "aermod" / "reference.plt")
+        act_aermod = act_aermod or (verifier_root / "actual_output" / "aermod" / "generated.plt")
 
     results: list[dict[str, Any]] = []
     if exp_sfc and act_sfc and exp_sfc.exists() and act_sfc.exists():

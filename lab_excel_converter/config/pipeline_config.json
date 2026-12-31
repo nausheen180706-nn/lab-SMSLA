@@ -8,14 +8,14 @@
     "timeout_seconds": 120,
     "default_station": {
       "site_id": "99999",
-      "latitude": "00.00N",
-      "longitude": "000.00E",
+      "latitude": "13.100N",
+      "longitude": "80.200E",
       "time_adjust": 0,
       "anemometer_height_m": 10.0,
       "threshold_ws_mps": 0.5,
       "albedo": 0.15,
-      "bowen_ratio": 1.0,
-      "surface_roughness_m": 0.10
+      "bowen_ratio": 0.50,
+      "surface_roughness_m": 0.15
     }
   },
   "aermap": {

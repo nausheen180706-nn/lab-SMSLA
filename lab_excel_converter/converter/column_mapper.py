@@ -109,7 +109,16 @@ def map_worksheet_columns(
     used_targets: set[str] = set()
     unmapped_sources: list[str] = []
 
-    for src in source_columns:
+    # Prefer station/absolute pressure over sea-level barometer when both exist
+    ordered_sources = list(source_columns)
+    preferred_pressure = [
+        s for s in source_columns
+        if any(k in normalize_header(s) for k in ("absolute_pressure", "station_pressure", "abs_press"))
+    ]
+    if preferred_pressure:
+        ordered_sources = preferred_pressure + [s for s in source_columns if s not in preferred_pressure]
+
+    for src in ordered_sources:
         norm_src = normalize_header(src)
         if norm_src in target_norm_map and target_norm_map[norm_src] not in used_targets:
             tgt = target_norm_map[norm_src]

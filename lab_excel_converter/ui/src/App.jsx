@@ -314,7 +314,6 @@ export default function App() {
                 <div className="text-xs font-semibold text-slate-700">
                   Conversion Status {job.stage ? `— ${job.stage}` : ''}
                 </div>
-                <StatusBadge status={result?.status || job.status} />
               </div>
 
               {job.error && (

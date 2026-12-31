@@ -179,6 +179,7 @@ def _invoke_verifier(
         act_aermap=aermap_actual,
         exp_aermod=aermod_expected,
         act_aermod=aermod_actual,
+        allow_default_expected=False,
     )
 
 

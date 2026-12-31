@@ -172,16 +172,12 @@ def generate_sfc_file(
     meta = station_meta or {}
     if station_header is None:
         if epa_format or station_meta:
-            lat = str(meta.get("latitude", "0.000N")).lstrip("0") or "0.000N"
-            if lat.startswith("."):
-                lat = "0" + lat
-            lon = str(meta.get("longitude", "0.000E")).lstrip("0") or "0.000E"
-            if lon.startswith("."):
-                lon = "0" + lon
+            lat = str(meta.get("latitude", "00.000N")).strip() or "00.000N"
+            lon = str(meta.get("longitude", "000.000E")).strip() or "000.000E"
             sid = str(meta.get("site_id", "99999"))
             station_header = (
-                f"   {lat:>7}   {lon:>8}          "
-                f"UA_ID:           SF_ID:           OS_ID: {sid:<5}        VERSION: 26135    CCVR_Sub TEMP_Sub  "
+                f"   {lat:>7}   {lon:>7}          "
+                f"UA_ID:           SF_ID:           OS_ID: {sid:<5}        VERSION: 26135    TEMP_Sub  "
             )
         else:
             station_header = "   00.000N   000.000E          UA_ID:    99999  SF_ID:    99999  OS_ID:    99999  VERSION: 21112"
@@ -190,14 +186,29 @@ def generate_sfc_file(
     default_zref = float(meta["anemometer_height_m"]) if "anemometer_height_m" in meta else None
     default_z0 = float(meta["surface_roughness_m"]) if "surface_roughness_m" in meta else None
     default_b0 = float(meta["bowen_ratio"]) if "bowen_ratio" in meta else None
+    threshold_ws = float(meta.get("threshold_ws_mps", 0.5))
 
-    for idx, row in agg_df.iterrows():
-        ts = timestamps.iloc[idx]
+    def _format_record(ts: pd.Timestamp, row: pd.Series | None) -> str:
         yr = ts.year if epa_format else (ts.year % 100)
         mo = ts.month
         dy = ts.day
         jdy = ts.day_of_year
         hr = ts.hour + 1  # AERMET uses 1-24 hour convention
+
+        if row is None:
+            # Unmeasured hour of the day: emit official EPA missing-value indicators (never invent data)
+            z0_val = default_z0 if (epa_format and default_z0 is not None) else MISSING_Z0
+            b0_val = default_b0 if (epa_format and default_b0 is not None) else MISSING_B0
+            r_val = float(meta.get("albedo", 0.16)) if epa_format else MISSING_R
+            yr_str = f"{yr:4d}" if epa_format else f" {yr:2d}"
+            return (
+                f"{yr_str} {mo:2d} {dy:2d} {jdy:3d} {hr:2d} "
+                f"{MISSING_H:6.1f} {MISSING_USTAR:6.3f} {MISSING_WSTAR:6.3f} {MISSING_VPTG:6.3f} "
+                f"{MISSING_ZI:4d}. {MISSING_ZI:4d}. {MISSING_L:8.1f} "
+                f"{z0_val:7.4f} {b0_val:6.2f} {r_val:6.2f} "
+                f"{MISSING_WS:7.2f} {MISSING_WD:6.1f} {-9.0:6.1f} {MISSING_TEMP_K:6.1f} {-9.0:6.1f} "
+                f"{MISSING_PCODE:5d} {-9.00:6.2f} {MISSING_RH:5d}. {99999:5d}. {MISSING_CCVR:5d} NAD     NoSubs   "
+            )
 
         h0 = _to_float(row.get("sensible_heat_flux"))
         ustar = _to_float(row.get("friction_velocity"))
@@ -211,35 +222,55 @@ def generate_sfc_file(
 
         ws = _convert_wind_speed_to_mps(_to_float(row.get("wind_speed")), units.get("wind_speed"))
         wd = _to_wind_direction(row.get("wind_direction"))
-        wd_val = wd if wd is not None else MISSING_WD
+        if ws != MISSING_WS and (ws == 0.0 or (epa_format and ws < threshold_ws)):
+            ws = 0.0
+            wd_val = 0.0
+        else:
+            wd_val = wd if wd is not None else MISSING_WD
         zref = _to_float(row.get("height"))
         if zref is None and epa_format:
             zref = default_zref
-        zref_val = zref if zref is not None else MISSING_ZREF
+        zref_val = zref if zref is not None else (-9.0 if epa_format else MISSING_ZREF)
 
         temp_k = _convert_temp_to_kelvin(_to_float(row.get("temperature")), units.get("temperature"))
-        ztemp_val = zref if zref is not None else MISSING_ZTEMP
+        ztemp_val = zref if zref is not None else (-9.0 if epa_format else MISSING_ZTEMP)
 
         precip_raw = _to_float(row.get("rainfall"))
         precip = _convert_precip_to_mm(precip_raw, units.get("rainfall"))
-        if epa_format and (precip_raw is None or precip <= 0):
+        if precip_raw is None:
             pcode = MISSING_PCODE
-            precip = -9.00
+            precip = -9.00 if epa_format else MISSING_PRECIP
         else:
-            pcode = MISSING_PCODE if precip_raw is None else (11 if precip > 0 else 0)
+            pcode = 11 if precip > 0 else 0
 
         rh = _to_float(row.get("humidity"))
         rh_val = int(round(rh)) if rh is not None else MISSING_RH
 
         press = _convert_pressure_to_mb(_to_float(row.get("pressure")), units.get("pressure"))
-        press_val = int(round(press)) if press != float(MISSING_PRESS) else MISSING_PRESS
+        if press == float(MISSING_PRESS):
+            press_val = 99999 if epa_format else MISSING_PRESS
+        else:
+            press_val = int(round(press))
 
         ccvr = _to_float(row.get("cloud_cover"))
-        ccvr_val = int(round(ccvr)) if ccvr is not None else MISSING_CCVR
+        ccvr_val = int(round(ccvr)) if ccvr is not None else (-9 if epa_format else MISSING_CCVR)
 
         yr_str = f"{yr:4d}" if epa_format else f" {yr:2d}"
-        trailing = " NAD-OS  NoSubs   " if epa_format else ""
-        lines.append(
+        if epa_format:
+            return (
+                f"{yr_str} {mo:2d} {dy:2d} {jdy:3d} {hr:2d} "
+                f"{(h0 if h0 is not None else MISSING_H):6.1f} "
+                f"{(ustar if ustar is not None else MISSING_USTAR):6.3f} "
+                f"{MISSING_WSTAR:6.3f} {MISSING_VPTG:6.3f} "
+                f"{(int(round(zi)) if zi is not None else MISSING_ZI):4d}. "
+                f"{(int(round(zi)) if zi is not None else MISSING_ZI):4d}. "
+                f"{(l_val if l_val is not None else MISSING_L):8.1f} "
+                f"{(z0 if z0 is not None else MISSING_Z0):7.4f} "
+                f"{b0:6.2f} {r_val:6.2f} "
+                f"{ws:7.2f} {wd_val:6.1f} {zref_val:6.1f} {temp_k:6.1f} {ztemp_val:6.1f} "
+                f"{pcode:5d} {precip:6.2f} {rh_val:5d}. {press_val:5d}. {ccvr_val:5d} NAD-OS  NoSubs   "
+            )
+        return (
             f"{yr_str} {mo:2d} {dy:2d} {jdy:3d} {hr:2d} "
             f"{(h0 if h0 is not None else MISSING_H):6.1f} "
             f"{(ustar if ustar is not None else MISSING_USTAR):6.3f} "
@@ -250,8 +281,21 @@ def generate_sfc_file(
             f"{(z0 if z0 is not None else MISSING_Z0):6.4f} "
             f"{b0:6.2f} {r_val:6.2f} "
             f"{ws:7.2f} {wd_val:6.1f} {zref_val:6.1f} {temp_k:6.1f} {ztemp_val:6.1f} "
-            f"{pcode:5d} {precip:6.2f} {rh_val:5d} {press_val:5d} {ccvr_val:5d}{trailing}"
+            f"{pcode:5d} {precip:6.2f} {rh_val:5d} {press_val:5d} {ccvr_val:5d}"
         )
+
+    if epa_format and aggregate_hourly and len(agg_df) > 0:
+        by_hour: dict[pd.Timestamp, pd.Series] = {}
+        for idx, row in agg_df.iterrows():
+            by_hour[timestamps.iloc[idx].floor("h")] = row
+        unique_days = sorted({ts.normalize() for ts in timestamps})
+        for day_ts in unique_days:
+            for h_offset in range(24):
+                slot_ts = day_ts + pd.Timedelta(hours=h_offset)
+                lines.append(_format_record(slot_ts, by_hour.get(slot_ts)))
+    else:
+        for idx, row in agg_df.iterrows():
+            lines.append(_format_record(timestamps.iloc[idx], row))
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")

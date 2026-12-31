@@ -3,15 +3,15 @@ Executable : C:\Users\DINESH\Desktop\lab SMSLA\AERMET\executable\aermet.exe
 Version    : 26135
 Status     : SUCCESS
 Exit Code  : 0
-Duration   : 0.042s
+Duration   : 0.227s
 Work Dir   : C:\Users\DINESH\Desktop\lab SMSLA\AERMET\working\unit_test_aermet
 SFC Valid  : True (C:\Users\DINESH\Desktop\lab SMSLA\AERMET\working\unit_test_aermet\unit_test_aermet_aermet.sfc)
 PFL Valid  : True (C:\Users\DINESH\Desktop\lab SMSLA\AERMET\working\unit_test_aermet\unit_test_aermet_aermet.pfl)
 Missing Req: ['Upper-air sounding data (UPPERAIR pathway) is not provided; AERMET METPREP requires upper-air soundings to compute boundary-layer/PFL parameters.']
 Fatal Msgs : []
-Warnings   : ['METPREP    W73     PBL_TEST   NOT ENOUGH VARIABLES FOR STABLE BL CALCULATIONS']
+Warnings   : ['METPREP    W73     PBL_TEST   NOT ENOUGH VARIABLES FOR STABLE BL CALCULATIONS', 'METPREP    W88     PBL_PROC   LOCAL GMT TO LST   0 DOES NOT ALIGN WITH LOCAL LONGITUDE']
 --- STDOUT ---
-START PROCESSING DATE/TIME: DECEMBER 25, 2026  21:54:38 PM
+START PROCESSING DATE/TIME: DECEMBER 31, 2026  17:26:12 PM
  Stage 1: Extracting onsite data for month/day/year 12/03/2026 LST
  Stage 1: QA'ing onsite data for month/day/year 12/03/2026 LST
  Stage 2: Initial data assignments for month/day/year 12/03/2026 LST
@@ -20,6 +20,6 @@ START PROCESSING DATE/TIME: DECEMBER 25, 2026  21:54:38 PM
 
  AERMET FINISHED SUCCESSFULLY
 
- END PROCESSING DATE/TIME: DECEMBER 25, 2026  21:54:38 PM
+ END PROCESSING DATE/TIME: DECEMBER 31, 2026  17:26:12 PM
 --- STDERR ---
 

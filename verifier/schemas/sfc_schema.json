@@ -27,6 +27,6 @@
     {"index": 21, "name": "pamt", "type": "float", "min": 0.0, "max": 1000.0, "missing": 999.0, "missing_values": [999.0, -9.0]},
     {"index": 22, "name": "rh", "type": "float", "min": 0.0, "max": 100.0, "missing": 999.0},
     {"index": 23, "name": "pres", "type": "float", "min": 500.0, "max": 1100.0, "missing": 9999.0, "missing_values": [9999.0, 99999.0]},
-    {"index": 24, "name": "ccvr", "type": "int", "min": 0, "max": 10, "missing": 99}
+    {"index": 24, "name": "ccvr", "type": "int", "min": 0, "max": 10, "missing": 99, "missing_values": [99, -9]}
   ]
 }
