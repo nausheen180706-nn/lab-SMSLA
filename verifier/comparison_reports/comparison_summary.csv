@@ -1,2 +1,1 @@
 file_type,expected_file,actual_file,passed,expected_rows,actual_rows,expected_valid,actual_valid,structural_passed,numeric_passed
-SFC,SMSLA_Weather_Station_Test_Sample_03_20261231T150848Z_18d3e7_reference.sfc,SMSLA_Weather_Station_Test_Sample_03.sfc,False,24,24,True,True,True,False
