@@ -116,6 +116,64 @@ class TestSfcPlcRegression(unittest.TestCase):
         res = validate_mapped_dataframe(df, {"temperature": "c", "wind_speed": "m/s"}, "Sheet1")
         self.assertFalse(res.is_valid)
 
+    def test_epa_sfc_24h_fixed_width_ipcode_and_nighttime_albedo(self) -> None:
+        """EPA v26135 SFC must emit 24 hourly 175-char records, ipcode=9999 on unmeasured hours, and R=1.00 at night."""
+        timestamps = pd.date_range("2026-12-03 00:00", periods=120, freq="5min")
+        # Hours 1-6 (72 rows) nighttime solar_radiation=0.0; hours 7-10 (48 rows) daytime solar_radiation=150.0
+        srad = [0.0] * 72 + [150.0] * 48
+        df = pd.DataFrame({
+            "timestamp": timestamps.strftime("%Y-%m-%d %H:%M"),
+            "temperature": [27.0] * 120,
+            "wind_speed": [0.0] * 120,
+            "wind_direction": [0.0] * 120,
+            "humidity": [82.0] * 120,
+            "pressure": [758.0] * 120,
+            "rainfall": [0.0] * 120,
+            "solar_radiation": srad,
+        })
+        units = {
+            "temperature": "c",
+            "wind_speed": "m/s",
+            "pressure": "mm hg",
+            "rainfall": "mm",
+        }
+        station_meta = {
+            "site_id": "99999",
+            "latitude": "13.100N",
+            "longitude": "80.200E",
+            "anemometer_height_m": 10.0,
+            "surface_roughness_m": 0.15,
+            "bowen_ratio": 0.50,
+            "albedo": 0.15,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            sfc_path = Path(tmp) / "epa24.sfc"
+            generate_sfc_file(
+                df,
+                sfc_path,
+                units=units,
+                station_meta=station_meta,
+                aggregate_hourly=True,
+                epa_format=True,
+            )
+            lines = sfc_path.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len(lines), 25)  # 1 header + 24 hourly records
+            self.assertIn("VERSION: 26135", lines[0])
+
+            data_lines = lines[1:]
+            self.assertEqual([int(ln.split()[4]) for ln in data_lines], list(range(1, 25)))
+            for idx, ln in enumerate(data_lines, start=1):
+                self.assertEqual(len(ln), 175, f"Hour {idx} expected 175 chars, got {len(ln)}")
+                toks = ln.split()
+                if idx <= 6:
+                    self.assertEqual(toks[14], "1.00", f"Hour {idx} nighttime albedo should be 1.00")
+                    self.assertEqual(toks[20], "0", f"Hour {idx} measured zero rain ipcode should be 0")
+                elif idx <= 10:
+                    self.assertEqual(toks[14], "-9.00", f"Hour {idx} uncomputed daytime albedo should be -9.00")
+                    self.assertEqual(toks[20], "0", f"Hour {idx} measured zero rain ipcode should be 0")
+                else:
+                    self.assertEqual(toks[20], "9999", f"Hour {idx} unmeasured ipcode should be 9999")
+
 
 if __name__ == "__main__":
     unittest.main()

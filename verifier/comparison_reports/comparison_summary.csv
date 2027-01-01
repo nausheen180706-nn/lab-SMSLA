@@ -1,1 +1,2 @@
 file_type,expected_file,actual_file,passed,expected_rows,actual_rows,expected_valid,actual_valid,structural_passed,numeric_passed
+SFC,SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2_20270101T143621Z_da0558_reference.sfc,SMSLA_WEATHER_STATION_12-3-26_12-00_AM_3_Month_1796272798_v2.sfc,False,24,24,True,True,True,False

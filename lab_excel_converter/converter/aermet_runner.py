@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+import shutil
 import subprocess
 import time
 from dataclasses import dataclass, field
@@ -178,6 +179,11 @@ def _aggregate_hourly_onsite(
             if pr_vals:
                 row_out["pressure"] = round(sum(pr_vals) / len(pr_vals), 1)
 
+        if "solar_radiation" in grp.columns:
+            sr_vals = pd.to_numeric(grp["solar_radiation"], errors="coerce").dropna()
+            if not sr_vals.empty:
+                row_out["solar_radiation"] = round(float(sr_vals.mean()), 1)
+
         agg_rows.append(row_out)
 
     return pd.DataFrame(agg_rows)
@@ -223,6 +229,8 @@ def stage_aermet_inputs(
     start_date = hourly_df["timestamp"].min().strftime("%Y/%m/%d")
     end_date = hourly_df["timestamp"].max().strftime("%Y/%m/%d")
 
+    has_srad = "solar_radiation" in hourly_df.columns and hourly_df["solar_radiation"].notna().any()
+
     onsite_path = work_dir / f"{stem}_onsite.met"
     read_vars = ["OSDY", "OSMO", "OSYR", "OSHR"]
     if has_tt:
@@ -235,6 +243,8 @@ def stage_aermet_inputs(
         read_vars.append("RH01")
     if "pressure" in hourly_df.columns:
         read_vars.append("PRES")
+    if has_srad:
+        read_vars.append("INSO")
 
     onsite_lines: list[str] = []
     for _, row in hourly_df.iterrows():
@@ -262,6 +272,9 @@ def stage_aermet_inputs(
             # AERMET ONSITE PRES default unit is tenths of millibars (0.1 mb)
             pres_tenths = -9999.0 if pd.isna(val) else float(val) * 10.0
             fields.append(f"{pres_tenths:8.1f}")
+        if has_srad:
+            val = row.get("solar_radiation")
+            fields.append(f"{(-999.0 if pd.isna(val) else float(val)):7.1f}")
         onsite_lines.append(" ".join(fields))
 
     onsite_path.write_text("\n".join(onsite_lines) + "\n", encoding="utf-8")
@@ -276,16 +289,20 @@ def stage_aermet_inputs(
         igra_meta = parse_igra_file(upperair_file)
         ua_id = "".join(ch for ch in igra_meta.station_id if ch.isdigit())[-5:] or "43346"
         ua_elev = float(station.get("elevation_m", 0.0))
+        ua_local_name = upperair_file.name.replace(" ", "_")
+        shutil.copy2(upperair_file, work_dir / ua_local_name)
         inp_lines.extend([
             "UPPERAIR",
-            f"   DATA      {upperair_file} IGRA",
+            f"   DATA      {ua_local_name} IGRA",
             f"   XDATES    {start_date} TO {end_date}",
             f"   LOCATION  {ua_id} {igra_meta.latitude} {igra_meta.longitude} 0 {ua_elev:.1f}",
         ])
     if surface_file is not None and surface_file.exists():
+        sf_local_name = surface_file.name.replace(" ", "_")
+        shutil.copy2(surface_file, work_dir / sf_local_name)
         inp_lines.extend([
             "SURFACE",
-            f"   DATA      {surface_file}",
+            f"   DATA      {sf_local_name}",
             f"   XDATES    {start_date} TO {end_date}",
         ])
 

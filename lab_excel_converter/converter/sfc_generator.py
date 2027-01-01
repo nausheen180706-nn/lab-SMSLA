@@ -130,6 +130,7 @@ def _aggregate_hourly_for_sfc(
             "temperature",
             "humidity",
             "pressure",
+            "solar_radiation",
             "cloud_cover",
         ):
             if col in grp.columns:
@@ -154,6 +155,35 @@ def _aggregate_hourly_for_sfc(
     return agg_df, agg_df["_ts"]
 
 
+def parse_aermet_stage3_sfc(aermet_sfc_path: Path) -> dict[tuple[int, int, int, int], dict[str, float | int]]:
+    """Parse Stage 3 H (col 6), R (col 15), and ccvr (col 25) by (year, month, day, hour) from an EPA AERMET .sfc file."""
+    result: dict[tuple[int, int, int, int], dict[str, float | int]] = {}
+    if not aermet_sfc_path.exists():
+        return result
+    lines = [ln for ln in aermet_sfc_path.read_text(encoding="utf-8", errors="ignore").splitlines() if ln.strip()]
+    for ln in lines[1:]:
+        toks = ln.split()
+        if len(toks) < 25:
+            continue
+        try:
+            key = (int(toks[0]), int(toks[1]), int(toks[2]), int(toks[4]))
+            entry: dict[str, float | int] = {}
+            h_val = float(toks[5])
+            if h_val != MISSING_H:
+                entry["H"] = h_val
+            r_val = float(toks[14])
+            if r_val != MISSING_R:
+                entry["R"] = r_val
+            ccvr_val = int(float(toks[24]))
+            if ccvr_val not in (MISSING_CCVR, -9):
+                entry["ccvr"] = ccvr_val
+            if entry:
+                result[key] = entry
+        except (TypeError, ValueError):
+            continue
+    return result
+
+
 def generate_sfc_file(
     df: pd.DataFrame,
     output_path: Path,
@@ -162,6 +192,7 @@ def generate_sfc_file(
     station_meta: dict[str, Any] | None = None,
     aggregate_hourly: bool = False,
     epa_format: bool = False,
+    stage3_values: dict[tuple[int, int, int, int], dict[str, float | int]] | None = None,
 ) -> Path:
     """
     Generate an AERMOD/AERMET-compatible .sfc file from a validated DataFrame.
@@ -201,23 +232,27 @@ def generate_sfc_file(
         dy = ts.day
         jdy = ts.day_of_year
         hr = ts.hour + 1  # AERMET uses 1-24 hour convention
+        s3 = (stage3_values or {}).get((ts.year, mo, dy, hr)) or (stage3_values or {}).get((ts.year % 100, mo, dy, hr))
 
         if row is None:
             # Unmeasured hour of the day: emit official EPA missing-value indicators (never invent data)
             z0_val = default_z0 if (epa_format and default_z0 is not None) else MISSING_Z0
             b0_val = default_b0 if (epa_format and default_b0 is not None) else MISSING_B0
-            r_val = float(meta.get("albedo", 0.16)) if epa_format else MISSING_R
-            yr_str = f" {yr:2d}"
+            r_val = float(s3["R"]) if (s3 and "R" in s3) else (float(meta.get("albedo", 0.16)) if epa_format else MISSING_R)
+            yr_str = f"{yr:4d}" if epa_format else f" {yr:2d}"
+            pcode_missing = 9999 if epa_format else MISSING_PCODE
             return (
                 f"{yr_str} {mo:2d} {dy:2d} {jdy:3d} {hr:2d} "
                 f"{MISSING_H:6.1f} {MISSING_USTAR:6.3f} {MISSING_WSTAR:6.3f} {MISSING_VPTG:6.3f} "
                 f"{MISSING_ZI:4d}. {MISSING_ZI:4d}. {MISSING_L:8.1f} "
                 f"{z0_val:7.4f} {b0_val:6.2f} {r_val:6.2f} "
                 f"{MISSING_WS:7.2f} {MISSING_WD:6.1f} {-9.0:6.1f} {MISSING_TEMP_K:6.1f} {-9.0:6.1f} "
-                f"{MISSING_PCODE:5d} {-9.00:6.2f} {MISSING_RH:5d}. {99999:5d}. {MISSING_CCVR:5d} NAD     NoSubs   "
+                f"{pcode_missing:5d} {-9.00:6.2f} {MISSING_RH:5d}. {99999:5d}. {MISSING_CCVR:5d} NAD     NoSubs   "
             )
 
         h0 = _to_float(row.get("sensible_heat_flux"))
+        if h0 is None and s3 and "H" in s3:
+            h0 = float(s3["H"])
         ustar = _to_float(row.get("friction_velocity"))
         zi = _to_float(row.get("mixing_height"))
         l_val = _to_float(row.get("monin_obukhov_length"))
@@ -225,7 +260,11 @@ def generate_sfc_file(
         if z0 is None and epa_format:
             z0 = default_z0
         b0 = default_b0 if default_b0 is not None else MISSING_B0
-        r_val = MISSING_R
+        srad = _to_float(row.get("solar_radiation"))
+        if s3 and "R" in s3:
+            r_val = float(s3["R"])
+        else:
+            r_val = 1.00 if (epa_format and srad is not None and srad == 0.0) else MISSING_R
 
         ws = _convert_wind_speed_to_mps(_to_float(row.get("wind_speed")), units.get("wind_speed"))
         wd = _to_wind_direction(row.get("wind_direction"))
@@ -245,7 +284,7 @@ def generate_sfc_file(
         precip_raw = _to_float(row.get("rainfall"))
         precip = _convert_precip_to_mm(precip_raw, units.get("rainfall"))
         if precip_raw is None:
-            pcode = MISSING_PCODE
+            pcode = 9999 if epa_format else MISSING_PCODE
             precip = -9.00 if epa_format else MISSING_PRECIP
         else:
             pcode = 11 if precip > 0 else 0
@@ -260,9 +299,14 @@ def generate_sfc_file(
             press_val = int(round(press))
 
         ccvr = _to_float(row.get("cloud_cover"))
-        ccvr_val = int(round(ccvr)) if ccvr is not None else (-9 if epa_format else MISSING_CCVR)
+        if ccvr is not None:
+            ccvr_val = int(round(ccvr))
+        elif s3 and "ccvr" in s3:
+            ccvr_val = int(s3["ccvr"])
+        else:
+            ccvr_val = -9 if epa_format else MISSING_CCVR
 
-        yr_str = f" {yr:2d}"
+        yr_str = f"{yr:4d}" if epa_format else f" {yr:2d}"
         if epa_format:
             return (
                 f"{yr_str} {mo:2d} {dy:2d} {jdy:3d} {hr:2d} "

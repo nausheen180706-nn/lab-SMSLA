@@ -28,7 +28,7 @@ from converter.column_mapper import (
 from converter.config_loader import PipelineConfig, load_pipeline_config
 from converter.excel_parser import parse_excel_workbook
 from converter.plc_generator import generate_plc_file
-from converter.sfc_generator import generate_sfc_file
+from converter.sfc_generator import generate_sfc_file, parse_aermet_stage3_sfc
 from converter.validator import validate_mapped_dataframe
 
 logger = logging.getLogger(__name__)
@@ -278,33 +278,11 @@ def run_environmental_pipeline(
         e.target_column for e in mapping_entries if e.target_column != "(unmapped)"
     })
 
-    # Pipeline C: ML Converter outputs
-    sfc_path: Path | None = None
-    plc_path: Path | None = None
-    if mode in {"sfc", "both"}:
-        effective_station = {**cfg.raw["aermet"].get("default_station", {}), **(station_meta or {})}
-        sfc_path = generate_sfc_file(
-            combined_df,
-            cfg.output_sfc_dir / f"{stem}.sfc",
-            units=merged_units,
-            station_meta=effective_station,
-            aggregate_hourly=True,
-            epa_format=True,
-        )
-        act_sfc_dir = cfg.resolve(cfg.raw["verifier"]["actual_sfc_rel"])
-        act_sfc_dir.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(sfc_path, act_sfc_dir / sfc_path.name)
-
-    if mode in {"plc", "both"}:
-        plc_path = generate_plc_file(combined_df, cfg.output_plc_dir / f"{stem}.plc", units=merged_units)
-        act_plc_dir = cfg.resolve(cfg.raw["verifier"]["actual_plc_rel"])
-        act_plc_dir.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(plc_path, act_plc_dir / plc_path.name)
-
-    # Pipeline A: AERMET reference generation
+    # Pipeline A: AERMET reference generation (run first so valid Stage 3 values can enrich SFC)
     aermet_res: AermetExecutionResult | None = None
     sfc_expected: Path | None = None
     pfl_expected: Path | None = None
+    stage3_values: dict[tuple[int, int, int, int], dict[str, float | int]] | None = None
     if run_aermet_exe:
         ref_info = generate_reference_outputs(
             df=combined_df,
@@ -321,6 +299,32 @@ def run_environmental_pipeline(
             sfc_expected = Path(ref_info["saved_references"]["sfc"])
         if "pfl" in ref_info["saved_references"]:
             pfl_expected = Path(ref_info["saved_references"]["pfl"])
+        if aermet_res and aermet_res.status == "SUCCESS" and aermet_res.sfc_valid and aermet_res.sfc_path:
+            stage3_values = parse_aermet_stage3_sfc(aermet_res.sfc_path)
+
+    # Pipeline C: ML Converter outputs
+    sfc_path: Path | None = None
+    plc_path: Path | None = None
+    if mode in {"sfc", "both"}:
+        effective_station = {**cfg.raw["aermet"].get("default_station", {}), **(station_meta or {})}
+        sfc_path = generate_sfc_file(
+            combined_df,
+            cfg.output_sfc_dir / f"{stem}.sfc",
+            units=merged_units,
+            station_meta=effective_station,
+            aggregate_hourly=True,
+            epa_format=True,
+            stage3_values=stage3_values,
+        )
+        act_sfc_dir = cfg.resolve(cfg.raw["verifier"]["actual_sfc_rel"])
+        act_sfc_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(sfc_path, act_sfc_dir / sfc_path.name)
+
+    if mode in {"plc", "both"}:
+        plc_path = generate_plc_file(combined_df, cfg.output_plc_dir / f"{stem}.plc", units=merged_units)
+        act_plc_dir = cfg.resolve(cfg.raw["verifier"]["actual_plc_rel"])
+        act_plc_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(plc_path, act_plc_dir / plc_path.name)
 
     # Pipeline B: AERMAP terrain processing (only if terrain configuration provided)
     aermap_res = run_aermap(stem=run_job_id, config=cfg, terrain_cfg=terrain_cfg)
